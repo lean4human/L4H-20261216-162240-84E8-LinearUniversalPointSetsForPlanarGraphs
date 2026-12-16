@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-162240-84E8-LinearUniversalPointSetsForPlanarGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0b6fcc601d48e2a354844d26e033a1d8a71c270d78cfed4ec9587285bd3bb7ba",
+      "source": {
+        "revision": "340ad9cc5337eb8ec373382cd585e56221b3c611",
+        "path": "README.md",
+        "sha256": "80cf45b6d43c0dcafd8095d391564a11f1c570a76fe4cdb68875b00850f01439",
+        "authors": [
+          "Bojan Mohar"
+        ],
+        "locator": "Problem 45, Statement, linear growth of the minimum",
+        "prior_credit": "TOPP attributes the question to Mohar through János Pach. Gordon leaves the linear bound open."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there an absolute $C$ such that for every $n$ there is a universal set for order $n$ of size at most $Cn$?",
+          "title": "Can a linear number of points draw every planar graph?",
+          "value": "Can a fixed number of points per vertex suffice at every order?"
+        },
+        "zh": {
+          "statement": "是否存在绝对常数 $C$，使每个 $n$ 都有一个对 $n$ 阶通用且大小至多为 $Cn$ 的点集？",
+          "title": "线性数量的点能否画出所有同阶平面图？",
+          "value": "每个顶点分摊固定数量的候选点，能否适用于所有规模？"
+        }
+      }
+    }
+  }
 }
