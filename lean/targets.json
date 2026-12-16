@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0b6fcc601d48e2a354844d26e033a1d8a71c270d78cfed4ec9587285bd3bb7ba",
-      "source": {
-        "revision": "340ad9cc5337eb8ec373382cd585e56221b3c611",
-        "path": "README.md",
-        "sha256": "80cf45b6d43c0dcafd8095d391564a11f1c570a76fe4cdb68875b00850f01439",
-        "authors": [
-          "Bojan Mohar"
-        ],
-        "locator": "Problem 45, Statement, linear growth of the minimum",
-        "prior_credit": "TOPP attributes the question to Mohar through János Pach. Gordon leaves the linear bound open."
-      },
       "reading": {
         "en": {
           "statement": "Is there an absolute $C$ such that for every $n$ there is a universal set for order $n$ of size at most $Cn$?",
@@ -35,7 +23,43 @@
           "title": "线性数量的点能否画出所有同阶平面图？",
           "value": "每个顶点分摊固定数量的候选点，能否适用于所有规模？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At zero take the empty set. Positive orders admit finite universal sets, so finitely many small orders can be absorbed into one rounded-up integer constant.",
+        "correspondence": {
+          "conclusion": "Is there an absolute $C$ such that for every $n$ there is a universal set for order $n$ of size at most $Cn$?",
+          "correspondence": "The constant precedes the order. The point set precedes the graph. Only the placement follows the graph. A set with fewer than the allowed number of points is permitted.",
+          "definitions": "Use labels in Fin n. Adjacent pairs are unordered. Closed segments for distinct edges may meet only at images of common labels. The additional vertex test also covers isolated vertices. By Fáry’s theorem planarity of simple graphs is equivalent to admitting such a drawing with unrestricted coordinates. ",
+          "hypotheses": "A universal set for order $n$ is a finite set in the real plane on which every simple planar graph on $n$ vertices admits an injective straight-line drawing. Edges meet only at common endpoints. No other vertex lies on an edge. The subset and labeling may depend on the graph.",
+          "reviewer": "site-review-Ez47InNBQQjz1vCA7NMy_DvNjf0KtKv-gx42b0C4p8U",
+          "scope": "This is the final linear-growth question. The preceding point evaluates the minimum at each order by a separate finite count.",
+          "source_statement": "Is there an absolute $C$ such that for every $n$ there is a universal set for order $n$ of size at most $Cn$?"
+        },
+        "dependencies": "Finite graphs, finite sets, cardinalities and closed segments in the real plane. ",
+        "domains": "Natural orders, finite simple graphs with labeled vertices and finite sets in the real Euclidean plane. ",
+        "evidence": {
+          "audit_sha256": "f3406ca29e16ba6cbccdd8dcafe4349e95d695fcb4ef10785f301f0522d1b44b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe1c7343df38ecf28db2cb8adb9f526085fb237faa73a3618bed7619511e16f5"
+        },
+        "nonvacuity": "An edgeless graph is planar at every order. A triangle needs three noncollinear points. For a fixed order, take one drawing per labeled planar graph. The finite union of their vertex sets is universal.",
+        "preparer": "site-publication-340ad9cc5337eb8ec373382cd585e56221b3c611",
+        "reviewer": "site-review-Ez47InNBQQjz1vCA7NMy_DvNjf0KtKv-gx42b0C4p8U",
+        "source_sha256": "80cf45b6d43c0dcafd8095d391564a11f1c570a76fe4cdb68875b00850f01439",
+        "target_digest": "0b6fcc601d48e2a354844d26e033a1d8a71c270d78cfed4ec9587285bd3bb7ba"
+      },
+      "source": {
+        "authors": [
+          "Bojan Mohar"
+        ],
+        "locator": "Problem 45, Statement, linear growth of the minimum",
+        "path": "README.md",
+        "prior_credit": "TOPP attributes the question to Mohar through János Pach. Gordon leaves the linear bound open.",
+        "revision": "340ad9cc5337eb8ec373382cd585e56221b3c611",
+        "sha256": "80cf45b6d43c0dcafd8095d391564a11f1c570a76fe4cdb68875b00850f01439"
+      },
+      "state": "ready",
+      "target_digest": "0b6fcc601d48e2a354844d26e033a1d8a71c270d78cfed4ec9587285bd3bb7ba"
     }
   }
 }

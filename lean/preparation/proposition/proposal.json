@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "O(n)",
+      "id": "uniform",
+      "lean_fragment": "∃ C : ℕ, ∀ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every planar graph",
+      "id": "order",
+      "lean_fragment": "∀ G : SimpleGraph (Fin n), planar45 G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "on a subset",
+      "id": "subset",
+      "lean_fragment": "∀ i, p i ∈ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "straight-line edges and without crossings",
+      "id": "edges",
+      "lean_fragment": "Strict45 G p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "O(n)",
+      "id": "linear",
+      "lean_fragment": "P.card ≤ C * n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-340ad9cc5337eb8ec373382cd585e56221b3c611",
+  "reading": {
+    "en": {
+      "contribution": "Can a fixed number of points per vertex suffice at every order?",
+      "credit": "TOPP attributes the question to Mohar through János Pach. Gordon leaves the linear bound open.",
+      "motivation": "Choose the points before seeing the graph. One can draw each graph on its own vertices, yet a single set of eleven points already fails at order eleven.",
+      "statement": "Is there an absolute $C$ such that for every $n$ there is a universal set for order $n$ of size at most $Cn$?",
+      "title": "Can a linear number of points draw every planar graph?"
+    },
+    "zh": {
+      "contribution": "每个顶点分摊固定数量的候选点，能否适用于所有规模？",
+      "credit": "TOPP 据 János Pach 将该问归于 Mohar。Gordon 的论文仍将线性界列为开放问题。",
+      "motivation": "须在看到图之前选好点集。每个图都可以单独选点，但在十一阶，任意固定的十一个点都无法容纳所有图。",
+      "statement": "是否存在绝对常数 $C$，使每个 $n$ 都有一个对 $n$ 阶通用且大小至多为 $Cn$ 的点集？",
+      "title": "线性数量的点能否画出所有同阶平面图？"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-162240-84E8-LinearUniversalPointSetsForPlanarGraphs",
+  "review_scope": {
+    "boundary_cases": "At zero take the empty set. Positive orders admit finite universal sets, so finitely many small orders can be absorbed into one rounded-up integer constant.",
+    "correspondence": {
+      "conclusion": "Is there an absolute $C$ such that for every $n$ there is a universal set for order $n$ of size at most $Cn$?",
+      "correspondence": "The constant precedes the order. The point set precedes the graph. Only the placement follows the graph. A set with fewer than the allowed number of points is permitted.",
+      "definitions": "Use labels in Fin n. Adjacent pairs are unordered. Closed segments for distinct edges may meet only at images of common labels. The additional vertex test also covers isolated vertices. By Fáry’s theorem planarity of simple graphs is equivalent to admitting such a drawing with unrestricted coordinates. ",
+      "hypotheses": "A universal set for order $n$ is a finite set in the real plane on which every simple planar graph on $n$ vertices admits an injective straight-line drawing. Edges meet only at common endpoints. No other vertex lies on an edge. The subset and labeling may depend on the graph.",
+      "reviewer": "site-review-Ez47InNBQQjz1vCA7NMy_DvNjf0KtKv-gx42b0C4p8U",
+      "scope": "This is the final linear-growth question. The preceding point evaluates the minimum at each order by a separate finite count.",
+      "source_statement": "Is there an absolute $C$ such that for every $n$ there is a universal set for order $n$ of size at most $Cn$?"
+    },
+    "dependencies": "Finite graphs, finite sets, cardinalities and closed segments in the real plane. ",
+    "domains": "Natural orders, finite simple graphs with labeled vertices and finite sets in the real Euclidean plane. ",
+    "nonvacuity": "An edgeless graph is planar at every order. A triangle needs three noncollinear points. For a fixed order, take one drawing per labeled planar graph. The finite union of their vertex sets is universal.",
+    "preparer": "site-publication-340ad9cc5337eb8ec373382cd585e56221b3c611",
+    "reviewer": "site-review-Ez47InNBQQjz1vCA7NMy_DvNjf0KtKv-gx42b0C4p8U",
+    "source_sha256": "80cf45b6d43c0dcafd8095d391564a11f1c570a76fe4cdb68875b00850f01439",
+    "target_digest": "0b6fcc601d48e2a354844d26e033a1d8a71c270d78cfed4ec9587285bd3bb7ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bojan Mohar"
+    ],
+    "locator": "Problem 45, Statement, linear growth of the minimum",
+    "path": "README.md",
+    "prior_credit": "TOPP attributes the question to Mohar through János Pach. Gordon leaves the linear bound open.",
+    "revision": "340ad9cc5337eb8ec373382cd585e56221b3c611",
+    "sha256": "80cf45b6d43c0dcafd8095d391564a11f1c570a76fe4cdb68875b00850f01439"
+  },
+  "source_digest": "80cf45b6d43c0dcafd8095d391564a11f1c570a76fe4cdb68875b00850f01439",
+  "sources": {
+    "README.md": {
+      "sha256": "80cf45b6d43c0dcafd8095d391564a11f1c570a76fe4cdb68875b00850f01439"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.Convex.Segment\nimport Mathlib.Combinatorics.SimpleGraph.Basic\n\nabbrev Pt45 := EuclideanSpace ℝ (Fin 2)\n\ndef Drawing45 {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Pt45) : Prop :=\n  Function.Injective p ∧\n    ∀ u v x y, G.Adj u v → G.Adj x y → s(u,v) ≠ s(x,y) →\n      segment ℝ (p u) (p v) ∩ segment ℝ (p x) (p y) ⊆\n        p '' (({u,v} : Set (Fin n)) ∩ {x,y})\n\ndef Strict45 {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Pt45) : Prop :=\n  Drawing45 G p ∧ ∀ u v, G.Adj u v → ∀ w, p w ∈ segment ℝ (p u) (p v) → w = u ∨ w = v\n\ndef planar45 {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ p, Strict45 G p\n\ndef universal45 (n : ℕ) (P : Finset Pt45) : Prop :=\n  ∀ G : SimpleGraph (Fin n), planar45 G →\n    ∃ p, Strict45 G p ∧ ∀ i, p i ∈ P\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℕ, ∀ n : ℕ, ∃ P : Finset Pt45, P.card ≤ C * n ∧ universal45 n P",
+    "state": "preparing",
+    "target_digest": "0b6fcc601d48e2a354844d26e033a1d8a71c270d78cfed4ec9587285bd3bb7ba"
+  },
+  "target_id": "proposition"
+}
